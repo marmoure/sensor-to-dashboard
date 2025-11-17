@@ -1,0 +1,51 @@
+/* Increase font sizes across all slides for better readability */
+html {
+  font-size: 125%;
+}
+
+/* Larger headings */
+.slidev-layout h1 {
+  font-size: 2.5rem;
+}
+
+.slidev-layout h2 {
+  font-size: 2rem;
+}
+
+.slidev-layout h3 {
+  font-size: 1.5rem;
+}
+
+/* Larger body text */
+.slidev-layout p,
+.slidev-layout li {
+  font-size: 1.1rem;
+}
+
+/* Larger bold text emphasis */
+.slidev-layout strong,
+.slidev-layout b {
+  font-size: 1.15rem;
+}
+
+/* Larger code blocks */
+.slidev-layout pre {
+  font-size: 1rem;
+}
+
+.slidev-layout code {
+  font-size: 1rem;
+}
+
+/* Larger text in center layout */
+.slidev-layout.center {
+  font-size: 1.3rem;
+}
+
+.slidev-layout.center h1 {
+  font-size: 3rem;
+}
+
+.slidev-layout.center h2 {
+  font-size: 2.5rem;
+}
