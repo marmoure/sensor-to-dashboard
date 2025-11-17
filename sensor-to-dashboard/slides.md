@@ -96,6 +96,7 @@ Grain spawn mixed into straw
 **Needs:** stable room temperature, not too hot inside blocks  
 **Risks:** overheating, slow colonization → contamination
 
+<img src="/images/substate.webp" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 ---
 layout: default
 ---
@@ -103,12 +104,10 @@ layout: default
 # Stage 3: fruiting
 
 Move to fruiting room / tent  
-**Needs:**  
-- Temperature  
-- High humidity  
-- Fresh air / low CO₂  
-- Some light  
+**Needs:**   Temperature   ,High humidity   ,Fresh air / low CO₂   ,Some light  
 **Risks:** dry fruits, bacterial problems, ugly shapes, low yield
+
+<img src="/images/fruiting.webp" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
@@ -119,6 +118,15 @@ layout: default
 Conditions change by stage  
 Small drifts over hours/days ruin production  
 You need continuous information, not just "check once"
+
+<div style="display: flex; justify-content: space-around; align-items: center; margin-top: 2rem;">
+  <div style="text-align: center;">
+    <img src="/images/good-mushroom.webp" alt="Good mushroom" style="max-width: 50%; height: 350px; display: block; margin: 0 auto;" />
+  </div>
+  <div style="text-align: center;">
+    <img src="/images/mold-on-oyster-mushroom.webp" alt="Mold on oyster mushroom" style="max-width: 50%; height: 350px; display: block; margin: 0 auto;" />
+  </div>
+</div>
 
 ---
 layout: default
