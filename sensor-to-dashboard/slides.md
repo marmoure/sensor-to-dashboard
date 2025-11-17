@@ -62,6 +62,7 @@ layout: section
 ---
 
 # Mushroom farming crash course
+<img src="/images/mushroom-grow-timelapse.gif" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
@@ -72,7 +73,7 @@ layout: default
 **Spores → grain →  substrate (تبن)**   
 **Incubation → Fruiting**  
 
-<img src="/images/mushroom-grow-timelapse.gif" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
+<img src="/images/mushroom-llife-cycle.webp" alt="Mushroom life cycle" style="max-width: 100%; height: 380px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
@@ -135,10 +136,11 @@ layout: default
 # Monitoring requirements from mushrooms
 
 **Variables to measure:**  
-- Temperature, humidity, CO₂ / air exchange, light  
-**How fast to detect problems:**  
-- Slow changes vs fast failures  
-- Choose sampling interval (e.g. every 30–60s)  
+- Temperature
+- Humidity
+- CO₂ / air exchange
+- Light  
+
 **Same pattern for:**  
 Greenhouses, labs, server rooms, etc.
 
