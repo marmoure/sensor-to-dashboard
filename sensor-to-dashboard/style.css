@@ -49,3 +49,12 @@ html {
 .slidev-layout.center h2 {
   font-size: 2.5rem;
 }
+
+/* Reduce top padding on slides */
+.slidev-layout {
+  padding-top: 1rem !important;
+}
+
+.slidev-content {
+  padding-top: 0.5rem !important;
+}
