@@ -4,7 +4,7 @@ title: IoT, Sensors, and Dashboards for Real-World Environments
 info: |
   Using mushroom farming as a concrete example
   End-to-end pipeline: sensor → server → dashboard → action
-duration: 60min
+duration: 90min
 ---
 
 ---
@@ -23,12 +23,8 @@ layout: default
 
 **Younes Bahloul**  
 Full-stack developer (Node.js, Express, React, TypeScript)  
-Engineer at Evolved Binary  
-Focus: IoT and automation (ESP8266, sensor networks)  
-Hands-on domain: Small-scale mushroom growing (5+ years)  
-Faculty member at XML Summer School
-
-**Competitions:**  
+IoT and automation (ESP8266, sensor networks)  
+Growing mushrooms as a hobby (5+ years)  
 - 1st Place – Algerian Robotic Cup (2022, Algiers – CELEC)  
 - 1st Place – Hack Algeria National Hackathon (2020, Algiers)  
 - 2nd Place – Desert Impact Hackathon (2022, Illizi)  
@@ -43,6 +39,8 @@ layout: default
 End-to-end pipeline: **sensor → server → dashboard → action**  
 Example: mushroom farm room  
 Goal: give you a blueprint you can reuse in any environment
+
+<img src="/images/sensor-to-action.png" alt="Sensor to Action Pipeline" style="max-width: 90%; height: auto; display: block; margin: 0 auto;" />
 
 ---
 layout: default
@@ -63,7 +61,7 @@ layout: default
 layout: section
 ---
 
-# Mushroom farming + crash course
+# Mushroom farming crash course
 
 ---
 layout: default
@@ -71,20 +69,22 @@ layout: default
 
 # How to grow mushrooms: pipeline
 
-**Spores / culture → grain (wheat) spawn**  
-**Grain spawn → bulk substrate (wheat straw)**  
-**Incubation (colonization phase)**  
-**Fruiting (fruiting room / tent)**
+**Spores → grain →  substrate (تبن)**   
+**Incubation → Fruiting**  
+
+<img src="/images/mushroom-grow-timelapse.gif" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
 ---
 
-# Stage 1: spawn (grain)
+# Stage 1: spawn
 
 **Goal:** colonized grain  
 **Needs:** clean conditions, correct temperature  
 **Risk:** contamination, too hot / too cold
+
+<img src="/images/spawn.webp" alt="Mushroom life cycle" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
