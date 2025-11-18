@@ -58,7 +58,7 @@ layout: default
 - Wrap-up / Q&A
 
 ---
-layout: section
+layout: default
 ---
 
 # Mushroom farming crash course
@@ -145,10 +145,12 @@ layout: default
 Greenhouses, labs, server rooms, etc.
 
 ---
-layout: section
+layout: default
 ---
 
 # IoT pattern: sensor → server → action
+
+<img src="/images/sensor-to-action.png" alt="Sensor to Action Pipeline" style="max-width: 90%; height: auto; display: block; margin: 0 auto;" />
 
 ---
 layout: default
@@ -157,26 +159,11 @@ layout: default
 # The generic IoT pattern
 
 - Sensor node(s)  
-- Network (Wi-Fi)  
+- Transport (Http, Mqtt, Websocket)  
 - Server / API / broker  
 - Database / storage  
 - Dashboard / visualization  
 - Optional actuators (fans, humidifiers, pumps)
-
----
-layout: center
----
-
-# One slide mental model
-
-**Diagram: sensor → network → server → database → dashboard → action**  
-**Key idea:** change physical world → get data → decide → act
-
----
-layout: section
----
-
-# Sensors and node design
 
 ---
 layout: default
@@ -187,30 +174,9 @@ layout: default
 **Environment (mushroom example, but generic):**  
 - Temperature  
 - Humidity  
-- CO₂ (or proxy)  
+- CO₂ Or O₂  
 - Light level  
 **Extra:** door, fan status, water level, pump state
-
----
-layout: default
----
-
-# Sensor types
-
-**Temp+humidity module** (concrete module example)  
-**CO₂ sensor** (higher cost, higher value)  
-**Light sensor** (LDR / dedicated module)
-
----
-layout: default
----
-
-# How to choose sensors
-
-- **Accuracy vs cost**  
-- **Reliability and lifetime**  
-- **Library / driver support**  
-- **Operating range** (temp, humidity limits)
 
 ---
 layout: default
@@ -221,70 +187,18 @@ layout: default
 **Microcontroller:** ESP8266 / ESP32  
 **Built-in Wi-Fi**  
 **Power:** stable 5V supply, cable considerations  
-**Physical placement:** avoid extreme locations (direct heater, fan outlet)
 
+<img src="/images/wemos.webp" alt="Node" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 ---
 layout: default
 ---
 
-# Sampling strategy
+# Data sample
 
 **How often:** every X seconds/minutes  
 **More frequent = more detail, higher traffic**  
-**Noise handling:**  
-- Single reading vs average of N readings  
+
 **Simple internal structure:**
-```json
-{
-  "sensorId": "...",
-  "timestamp": "...",
-  "values": { "temp", "humidity", "co2", "light" }
-}
-```
-
----
-layout: section
----
-
-# How to transfer data (sensor → server)
-
----
-layout: default
----
-
-# Network basics
-
-**Local Wi-Fi network**  
-**Option:** LAN only vs internet access  
-**Why LAN is enough for many farms**
-
----
-layout: default
----
-
-# Option 1: HTTP
-
-Device sends POST /readings  
-Payload: JSON  
-**Pros:** simple, easy to debug, works with any backend
-
----
-layout: default
----
-
-# Option 2: MQTT
-
-Broker in the middle  
-Topics: farm1/roomA/temp, farm1/roomA/humidity, etc.  
-**Pros:** pub/sub, multiple consumers, good for many nodes
-
----
-layout: default
----
-
-# Example JSON payload
-
-**From one node:**
 ```json
 {
   "sensorId": "room1-nodeA",
@@ -301,38 +215,53 @@ layout: default
 layout: default
 ---
 
-# Reliability & offline behavior
+# Communication Options: ESP8266 to Server
 
-**Retries with backoff** if request fails  
-**What to do when Wi-Fi drops:** buffer last N readings or drop  
-**Timestamps:** device clock vs server clock
+<div class="grid grid-cols-3 gap-4" v-click-each>
+
+<div>
+  <h3>1. HTTP (REST)</h3>
+  <ul>
+    <li><strong>How:</strong> Stateless POST/GET request</li>
+    <li><strong>Pros:</strong> Simple, widely supported</li>
+    <li><strong>Cons:</strong> High overhead, no server push</li>
+    <li><strong>Best for:</strong> Periodic updates</li>
+  </ul>
+</div>
+
+<div>
+  <h3>2. WebSockets</h3>
+  <ul>
+    <li><strong>How:</strong> Persistent bidirectional connection</li>
+    <li><strong>Pros:</strong> Real-time, low latency</li>
+    <li><strong>Cons:</strong> Stateful, messages lost on disconnect</li>
+    <li><strong>Best for:</strong> Live data</li>
+  </ul>
+</div>
+
+<div>
+  <h3>3. MQTT</h3>
+  <ul>
+    <li><strong>How:</strong> Publish/Subscribe via broker</li>
+    <li><strong>Pros:</strong> Lightweight, scalable, reliable</li>
+    <li><strong>Cons:</strong> Requires broker</li>
+    <li><strong>Best for:</strong> Large sensor networks</li>
+  </ul>
+</div>
+
+</div>
 
 ---
 layout: default
 ---
 
-# Simple security
+# Server/API layer
 
-- **API keys / tokens**  
-- **Restrict access inside LAN**  
-- **Keep complexity low but avoid "open to the world"**
+**HTTP:**
+- /readings endpoint → validate → write to DB
 
----
-layout: section
----
-
-# Storing and combining data
-
----
-layout: default
----
-
-# Ingestion layer
-
-**HTTP case:**  
-/readings endpoint → validate → write to DB  
-**MQTT case:**  
-Subscriber (worker) reads topics → writes to DB
+**MQTT:**
+- Subscriber (worker) reads topics → writes to DB
 
 ---
 layout: default
@@ -359,7 +288,7 @@ Group by room, farm, sensor type
 - Aggregated (min/avg/max) view per period
 
 ---
-layout: section
+layout: default
 ---
 
 # Dashboard basics
@@ -398,7 +327,7 @@ layout: default
 **Time range controls:** last hour, day, week
 
 ---
-layout: section
+layout: default
 ---
 
 # Display options (tools/platforms)
@@ -434,7 +363,7 @@ layout: default
 **Prefer simple, readable layouts over fancy graphics**
 
 ---
-layout: section
+layout: default
 ---
 
 # Full example architecture
@@ -465,13 +394,13 @@ layout: default
 5. **Dashboard queries and renders new value**
 
 ---
-layout: section
+layout: default
 ---
 
 # Live demo
 
 ---
-layout: center
+layout: default
 ---
 
 # Demo overview
@@ -486,7 +415,7 @@ layout: center
 - Show: Device output / logs, Server console logging incoming readings, Dashboard update in near real time
 
 ---
-layout: section
+layout: default
 ---
 
 # Wrap-up & Q&A
@@ -513,7 +442,7 @@ layout: default
 **Iterate from there**
 
 ---
-layout: center
+layout: default
 ---
 
 # Questions
