@@ -255,25 +255,55 @@ layout: default
 layout: default
 ---
 
-# Server/API layer
+# Server/API
 
 **HTTP:**
-- /readings endpoint → validate → write to DB
+- /readings POST endpoint → validate → write to DB
+- /readings GET endpoint → return last X hours
 
 **MQTT:**
 - Subscriber (worker) reads topics → writes to DB
+- /readings GET endpoint → return last X hours
 
 ---
 layout: default
 ---
 
-# Time-series data model
+# Storage
 
-**Option A: "wide" row:**  
-id, sensorId, timestamp, temp, humidity, co2, light  
-**Option B: "metric" table:**  
-id, sensorId, timestamp, metric, value  
-**Indices:** sensorId + timestamp
+<div class="grid grid-cols-2 gap-4">
+<div>
+
+**Option A: SQL Table**
+
+| Column | Type |
+|--------|------|
+| id | SERIAL |
+| sensorId | VARCHAR(255) |
+| timestamp | TIMESTAMP |
+| temp | FLOAT |
+
+</div>
+<div>
+
+**Option B: JSON Document**
+
+```json
+{
+    "sensorId": "room1-nodeA",
+    "timestamp": "2025-11-17T10:00:00Z",
+    "values": {
+        "temp": 21.5,
+        "humidity": 87.2,
+        "co2": 800,
+        "light": 450
+    }
+}
+```
+
+</div>
+</div>
+
 
 ---
 layout: default
@@ -281,7 +311,7 @@ layout: default
 
 # Combining and querying
 
-Group by room, farm, sensor type  
+Group by room, sensor type  
 **Typical queries:**  
 - Last known values per room  
 - History last 24h / 7 days  
@@ -292,7 +322,7 @@ layout: default
 ---
 
 # Dashboard basics
-
+<img src="/images/dashboard.webp" alt="Dashboard" style="max-width: 90%; height: auto; display: block; margin: 0 auto;" />
 ---
 layout: default
 ---
@@ -300,135 +330,31 @@ layout: default
 # What should the dashboard show?
 
 **"Is everything OK?" at a glance**  
-Per-room cards with current values and statuses  
-Time-series charts for key metrics
+
+<img src="/images/ok-status.png" alt="Dashboard" style="max-width: 90%; height: 400px; display: block; margin: 0 auto;" />
 
 ---
 layout: default
 ---
 
-# Visual elements
+# Status cards
+- Current value
+- Connection (online/offline)
+- Status (OK/Warning/Alert)
 
-**Cards:**  
-Room name, temp, humidity, CO₂, simple icon  
-**Charts:**  
-Line charts for last X hours  
-**Threshold coloring:**  
-Green (OK), yellow (warning), red (critical)
+<img src="/images/status.png" alt="Dashboard" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
----
-layout: default
----
-
-# Handling noise & time
-
-**Noisy sensors → smoothing / rolling average**  
-**"Live" vs slight delay for more stable values**  
-**Time range controls:** last hour, day, week
 
 ---
 layout: default
 ---
 
-# Display options (tools/platforms)
+# Graphs
+- Last 24h / 7 days
+- Aggregated (min/avg/max) view per period
 
----
-layout: default
----
+<img src="/images/graph.png" alt="Dashboard" style="max-width: 90%; height: 350px; display: block; margin: 0 auto;" />
 
-# Custom web dashboard
-
-**Web app backed by your API**  
-**Full control:** UI, thresholds, logic  
-**Good fit** if you want long-term custom behavior
-
----
-layout: default
----
-
-# Existing platforms
-
-**Time-series DB + dashboard tools** (e.g. Grafana class)  
-**Low-code / automation tools**  
-**Trade-off:** faster to start vs less flexibility
-
----
-layout: default
----
-
-# UX principles
-
-**Don't overload with charts**  
-**Make the main problems obvious**  
-**Prefer simple, readable layouts over fancy graphics**
-
----
-layout: default
----
-
-# Full example architecture
-
----
-layout: default
----
-
-# Architecture used in demo
-
-**Sensor:** ESP8266 + temp/humidity sensor  
-**Network:** Wi-Fi (local)  
-**Data transfer:** HTTP or MQTT (pick what you'll use)  
-**Backend:** Node.js/Express service  
-**DB:** simple relational DB or time-series storage  
-**Dashboard:** small web UI
-
----
-layout: default
----
-
-# One data point's journey
-
-1. **Sensor measures temp/humidity**  
-2. **Node builds JSON payload**  
-3. **Sends to server**  
-4. **Server writes to DB**  
-5. **Dashboard queries and renders new value**
-
----
-layout: default
----
-
-# Live demo
-
----
-layout: default
----
-
-# Demo overview
-
-**What you will show:**  
-- Sensor/device  
-- Incoming data on server  
-- Live update on dashboard  
-**Live steps:**  
-- Show device or simulator and code snippet of send function  
-- Change conditions (heat sensor, spray water, or simulate change)  
-- Show: Device output / logs, Server console logging incoming readings, Dashboard update in near real time
-
----
-layout: default
----
-
-# Wrap-up & Q&A
-
----
-layout: default
----
-
-# Recap
-
-- **Mushroom pipeline → environmental needs**  
-- **Generic IoT pattern:** sensor → server → dashboard → action  
-- **Building blocks:** sensors, protocols, backend, storage, UI
 
 ---
 layout: default
@@ -437,17 +363,25 @@ layout: default
 # How to start small
 
 1. **1 sensor node**  
-2. **1 simple endpoint** (HTTP or MQTT consumer)  
+2. **1 simple endpoint** (HTTP)  
 3. **1 basic chart or dashboard view**  
 **Iterate from there**
+
+---
+layout: cover
+---
+
+# Live demo
+
+---
+layout: cover
+---
+
+# Wrap-up & Q&A
 
 ---
 layout: default
 ---
 
-# Questions
-
-**Invite questions**  
-**Contact info:**  
-- Email: [your email]  
-- GitHub: [your username]
+# Thank you!
+- GitHub: marmoure
